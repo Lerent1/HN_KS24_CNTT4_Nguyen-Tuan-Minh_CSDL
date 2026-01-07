@@ -76,3 +76,7 @@ select g.guest_name, r.room_type, c.check_in from bookings c join guests g on c.
 -- Cho biết mỗi khách đã đặt phòng bao nhiêu lần
 select g.guest_name, COUNT(c.booking_id) as So_lan from guests g left join bookings c on g.guest_id = c.guest_id group by g.guest_name;
 -- Tính doanh thu của mỗi phòng
+-- Hiển thị tổng doanh thu của từng loại phòng
+-- 	Tìm những khách đã đặt phòng từ 2 lần trở lên
+select g.guest_name, count(b.booking_id) as so_lan_dat from guests g join bookings b on g.guest_id = b.guest_id
+group by g.guest_name having count(b.booking_id) >= 2;
